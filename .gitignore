@@ -1,0 +1,14 @@
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Arquivos da ANP: ~550 MB, baixados pelo notebook 01
+data/raw/
+
+# Material de planejamento e das aulas (fica só local)
+docs/
+
+# Sistema
+.DS_Store
