@@ -4,6 +4,7 @@ Seminário de **Fundamentos e Técnicas em Ciência de Dados** (UFRN): previsão
 
 - **Colab (pipeline completo):** [Abrir no Colab](https://colab.research.google.com/github/dvsantoss/previsao-preco-gasolina-natal/blob/main/notebooks/full_pipeline.ipynb)
 - **App Streamlit:** _a definir_
+- **Repositório:** [GitHub](https://github.com/dvsantoss/previsao-preco-gasolina-natal)
 
 ## Pipeline
 
