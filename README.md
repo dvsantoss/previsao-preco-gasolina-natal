@@ -2,7 +2,7 @@
 
 Seminário de **Fundamentos e Técnicas em Ciência de Dados** (UFRN): previsão do preço médio semanal da gasolina comum em Natal para as próximas 4 semanas, usando o histórico de preços coletado pela ANP desde 2004.
 
-- **Colab (pipeline completo):** _a definir_
+- **Colab (pipeline completo):** [Abrir no Colab](https://colab.research.google.com/github/dvsantoss/previsao-preco-gasolina-natal/blob/main/notebooks/full_pipeline.ipynb)
 - **App Streamlit:** _a definir_
 
 ## Pipeline
@@ -17,6 +17,7 @@ Seminário de **Fundamentos e Técnicas em Ciência de Dados** (UFRN): previsão
 | `notebooks/01_data_collection.ipynb` | Entendimento e preparação dos dados | Baixa os 45 semestres da ANP, filtra Natal + gasolina comum, limpa e agrega por semana |
 | `notebooks/02_eda.ipynb` | Entendimento dos dados | Qualidade, distribuição, eventos, sazonalidade e correlação com os lags |
 | `notebooks/03_modeling.ipynb` | Modelagem e avaliação | Compara regressão linear, árvore e random forest com o baseline; salva o modelo e avalia previsões de 1 a 4 semanas |
+| `notebooks/full_pipeline.ipynb` | Pipeline completo | Reúne coleta opcional, AED, modelagem e gravação do modelo para execução no Colab |
 
 ## Estrutura
 
@@ -39,6 +40,14 @@ source .venv/bin/activate
 pip install -r requirements.txt jupyter
 jupyter notebook notebooks/
 ```
+
+Para iniciar o app na raiz do projeto:
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+No Colab, abra o link acima e escolha **Ambiente de execução → Executar tudo**. Por padrão, o notebook usa o CSV processado incluído no repositório. Para refazer a coleta diretamente da ANP, altere `RUN_COLLECTION = True` na primeira célula de código antes de executar tudo.
 
 O notebook 01 baixa ~550 MB da ANP na primeira execução (~10 min). Os arquivos ficam em `data/raw/` e são reaproveitados nas execuções seguintes.
 
