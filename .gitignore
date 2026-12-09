@@ -9,6 +9,7 @@ data/raw/
 
 # Material de planejamento e das aulas (fica só local)
 docs/
+infos/
 
 # Sistema
 .DS_Store

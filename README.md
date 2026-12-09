@@ -16,7 +16,7 @@ Seminário de **Fundamentos e Técnicas em Ciência de Dados** (UFRN): previsão
 |---|---|---|
 | `notebooks/01_data_collection.ipynb` | Entendimento e preparação dos dados | Baixa os 45 semestres da ANP, filtra Natal + gasolina comum, limpa e agrega por semana |
 | `notebooks/02_eda.ipynb` | Entendimento dos dados | Qualidade, distribuição, eventos, sazonalidade e correlação com os lags |
-| `notebooks/03_modeling.ipynb` | Modelagem e avaliação | _em construção_ |
+| `notebooks/03_modeling.ipynb` | Modelagem e avaliação | Compara regressão linear, árvore e random forest com o baseline; salva o modelo e avalia previsões de 1 a 4 semanas |
 
 ## Estrutura
 
@@ -41,6 +41,27 @@ jupyter notebook notebooks/
 ```
 
 O notebook 01 baixa ~550 MB da ANP na primeira execução (~10 min). Os arquivos ficam em `data/raw/` e são reaproveitados nas execuções seguintes.
+
+## Modelo e integração com o app
+
+Execute `notebooks/03_modeling.ipynb` para reproduzir a seleção do modelo, as métricas, os gráficos `reports/figures/07_model_comparison.png` e `08_prediction_test.png`, e o arquivo `models/model.joblib`. O notebook separa treino (até 2022), validação (2023–2024) e teste (2025–2026) em ordem temporal. O modelo escolhido na validação foi Random Forest. No teste, seu MAE médio nas previsões de 1 a 4 semanas foi **R$ 0,318/L**, contra **R$ 0,274/L** do baseline que repete o último preço. O baseline foi melhor no teste; o app deve informar essa limitação.
+
+O artefato `model.joblib` é um dicionário com `model`, `model_name`, `feature_columns`, `trained_through`, `last_data_week`, `test_mae_1_to_4` e `baseline_test_mae_1_to_4`. O `requirements.txt` fixa a versão do scikit-learn usada para gravá-lo. Para fazer previsões no app, use `models/forecast.py`:
+
+```python
+from pathlib import Path
+import joblib
+import pandas as pd
+from models.forecast import forecast_prices
+
+weekly = pd.read_csv("data/processed/natal_gasoline_weekly.csv", parse_dates=["week"])
+artifact = joblib.load(Path("models/model.joblib"))
+forecast = forecast_prices(
+    artifact["model"], weekly["price_mean"].to_numpy(), weekly["week"].iloc[-1], horizon=4
+)
+```
+
+`forecast` contém `week` e `price_mean` para os próximos domingos. O CSV atual termina em **05/07/2026**; portanto, a previsão gerada com ele começa em **12/07/2026**, não na semana atual.
 
 ## Fonte dos dados
 
@@ -88,4 +109,4 @@ Uma linha por semana, de 16/05/2004 a 05/07/2026 (1.156 semanas).
 
 ## Grupo
 
-dvsantos (dados e AED) · Alan (modelagem) · Bia (app e integração)
+dvsantos (dados e AED) · Bia (modelagem e avaliação) · Alan (app e integração)
