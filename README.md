@@ -3,7 +3,7 @@
 Seminário de **Fundamentos e Técnicas em Ciência de Dados** (UFRN): previsão do preço médio semanal da gasolina comum em Natal para as próximas 4 semanas, usando o histórico de preços coletado pela ANP desde 2004.
 
 - **Colab (pipeline completo):** [Abrir no Colab](https://colab.research.google.com/github/dvsantoss/previsao-preco-gasolina-natal/blob/main/notebooks/full_pipeline.ipynb)
-- **App Streamlit:** _a definir_
+- **App Streamlit:** [Abrir o app](https://previsao-gasolina-natal-eaj-ufrn.streamlit.app/)
 - **Repositório:** [GitHub](https://github.com/dvsantoss/previsao-preco-gasolina-natal)
 
 ## Pipeline
