@@ -123,7 +123,3 @@ Uma linha por semana, de 16/05/2004 a 05/07/2026 (1.156 semanas).
 | `CNPJ da Revenda` | `cnpj` |
 | `Data da Coleta` | `collected_at` |
 | `Valor de Venda` | `price` |
-
-## Grupo
-
-dvsantos (dados e AED) · Bia (modelagem e avaliação) · Alan (app e integração)
