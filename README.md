@@ -1,10 +1,17 @@
 # Previsão do preço da gasolina comum em Natal/RN
 
+## 👤 Desenvolvedores
+
+Este projeto foi desenvolvido pelos discentes: [**Beatriz Souto**](https://github.com/beatrizsouto3), [**Davi Santos**](https://github.com/dvsantoss) e [**Alan Deyvison**](https://github.com/AlanDeyvison) com propósito de entregar um projeto acadêmico de acordo com o que foi pedido.
+
+## 🔗 O projeto
+
 Seminário de **Fundamentos e Técnicas em Ciência de Dados** (UFRN): previsão do preço médio semanal da gasolina comum em Natal para as próximas 4 semanas, usando o histórico de preços coletado pela ANP desde 2004.
 
-- **Colab (pipeline completo):** [Abrir no Colab](https://colab.research.google.com/github/dvsantoss/previsao-preco-gasolina-natal/blob/main/notebooks/full_pipeline.ipynb)
-- **App Streamlit:** [Abrir o app](https://previsao-gasolina-natal-eaj-ufrn.streamlit.app/)
+- **Colab (pipeline completo):** [Colab](https://colab.research.google.com/github/dvsantoss/previsao-preco-gasolina-natal/blob/main/notebooks/full_pipeline.ipynb)
+- **App Streamlit:** [App](https://previsao-gasolina-natal-eaj-ufrn.streamlit.app/)
 - **Repositório:** [GitHub](https://github.com/dvsantoss/previsao-preco-gasolina-natal)
+- **Slides da apresentação:** [slides_gasolina_natal.pdf](slides_gasolina_natal.pdf)
 
 ## Pipeline
 
